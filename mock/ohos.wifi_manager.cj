@@ -15,6 +15,7 @@
 
 package ohos.wifi_manager
 
+import ohos.array_buffer.UInt8Array
 import ohos.callback_invoke.{Callback1Argument, CallbackObject}
 import ohos.labels.APILevel
 import ohos.business_exception.{ AsyncCallback, BusinessException }
@@ -1881,7 +1882,7 @@ public class WifiEapConfig {
         caCertAlias: String,
         caPath: String,
         clientCertAlias: String,
-        certEntry: Array<UInt8>,
+        certEntry: UInt8Array,
         certPassword: String,
         altSubjectMatch: String,
         domainSuffixMatch: String,
@@ -2033,9 +2034,9 @@ public class WifiEapConfig {
         since: "26.1.0",
         syscap: "SystemCapability.Communication.WiFi.STA"
     ]
-    public mut prop certEntry: Array<UInt8> {
+    public mut prop certEntry: UInt8Array {
         get() {
-            return []
+            return UInt8Array(0)
         }
         set(_) {
         }

@@ -17,6 +17,7 @@
 
 package ohos.wifi_manager
 
+import ohos.array_buffer.UInt8Array
 import ohos.ffi.CArrUI8
 import ohos.ffi.{ cArr2cjArr, cjArr2CArr }
 import ohos.business_exception.BusinessException
@@ -308,7 +309,8 @@ struct CWifiEapConfig {
             this.caCertAlias = unsafe { LibC.mallocCString(cfg.caCertAlias) }
             this.caPath = unsafe { LibC.mallocCString(cfg.caPath) }
             this.clientCertAlias = unsafe { LibC.mallocCString(cfg.clientCertAlias) }
-            this.certEntry = unsafe { CArrUI8(cjArr2CArr<UInt8, UInt8>(cfg.certEntry) {i => i}, cfg.certEntry.size) }
+            let certBytes = cfg.certEntry.buffer.getRawData().slice(cfg.certEntry.byteOffset, cfg.certEntry.length)
+            this.certEntry = unsafe { CArrUI8(cjArr2CArr<UInt8, UInt8>(certBytes) {i => i}, certBytes.size) }
             this.certPassword = unsafe { LibC.mallocCString(cfg.certPassword) }
             this.altSubjectMatch = unsafe { LibC.mallocCString(cfg.altSubjectMatch) }
             this.domainSuffixMatch = unsafe { LibC.mallocCString(cfg.domainSuffixMatch) }
@@ -360,11 +362,11 @@ struct CWifiEapConfig {
             caCertAlias.toString(),
             caPath.toString(),
             clientCertAlias.toString(),
-            unsafe {
+            UInt8Array(unsafe {
                 cArr2cjArr<UInt8, UInt8>(certEntry.size, certEntry.head) {
                     i => i
                 }
-            },
+            }),
             certPassword.toString(),
             altSubjectMatch.toString(),
             domainSuffixMatch.toString(),

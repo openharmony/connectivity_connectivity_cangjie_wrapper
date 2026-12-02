@@ -17,6 +17,7 @@
 
 package ohos.wifi_manager
 
+import ohos.array_buffer.UInt8Array
 import ohos.labels.*
 
 /**
@@ -61,7 +62,7 @@ public class WifiEapConfig {
         caCertAlias: String,
         caPath: String,
         clientCertAlias: String,
-        certEntry: Array<UInt8>,
+        certEntry: UInt8Array,
         certPassword: String,
         altSubjectMatch: String,
         domainSuffixMatch: String,
@@ -221,7 +222,7 @@ public class WifiEapConfig {
         since: "26.1.0",
         syscap: "SystemCapability.Communication.WiFi.STA"
     ]
-    public mut prop certEntry: Array<UInt8> {
+    public mut prop certEntry: UInt8Array {
         get() {
             return wifiEapConfigImpl.certEntry
         }
@@ -336,7 +337,7 @@ class WifiEapConfigImpl {
     var caCertAlias: String = ""
     var caPath: String = ""
     var clientCertAlias: String = ""
-    var certEntry: Array<UInt8> = []
+    var certEntry: UInt8Array = UInt8Array(0)
     var certPassword: String = ""
     var altSubjectMatch: String = ""
     var domainSuffixMatch: String = ""
