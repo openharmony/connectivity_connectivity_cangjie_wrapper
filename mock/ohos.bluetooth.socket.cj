@@ -17,15 +17,11 @@
 
 package ohos.bluetooth.socket
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.business_exception.AsyncCallback
 import ohos.labels.APILevel
 
 import std.deriving.Derive
-
-/**
- * A byte buffer, equivalent to the ArkTS ArrayBuffer.
- */
-public type ArrayBuffer = Array<Byte>
 
 /**
  * Describes the spp parameters.

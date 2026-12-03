@@ -17,6 +17,7 @@
 
 package ohos.bluetooth.socket
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.bluetooth.{ checkRet, getErrorMsg, OPERATION_FAILED }
 import ohos.business_exception.{ AsyncCallback, BusinessException }
 import ohos.ffi.{ CArrUI8, SUCCESS_CODE }
@@ -298,8 +299,8 @@ public func sppCloseClientSocket(socket: Int32): Unit {
 public func sppWrite(clientSocket: Int32, data: ArrayBuffer): Unit {
     var errorCode: Int32 = 0
     unsafe {
-        let raw = acquireArrayRawData(data)
-        FfiBluetoothSocketSppWrite(clientSocket, CArrUI8(raw.pointer, data.size), inout errorCode)
+        let raw = acquireArrayRawData(data.getRawData())
+        FfiBluetoothSocketSppWrite(clientSocket, CArrUI8(raw.pointer, data.byteLength), inout errorCode)
         releaseArrayRawData(raw)
     }
     checkRet(errorCode)
@@ -336,7 +337,7 @@ public func sppReadAsync(clientSocket: Int32, callback: AsyncCallback<ArrayBuffe
         unsafe {
             FfiBluetoothSocketSppFreeReadData(data)
         }
-        callback(None<BusinessException>, bytes)
+        callback(None<BusinessException>, ArrayBuffer(bytes))
     }
     return
 }

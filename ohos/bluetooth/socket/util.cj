@@ -21,11 +21,6 @@ import std.deriving.Derive
 import ohos.labels.APILevel
 
 /**
- * A byte buffer, equivalent to the ArkTS ArrayBuffer.
- */
-public type ArrayBuffer = Array<Byte>
-
-/**
  * Describes the spp parameters.
  */
 @!APILevel[
