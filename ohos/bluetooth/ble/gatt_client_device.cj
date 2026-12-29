@@ -20,7 +20,7 @@ package ohos.bluetooth.ble
 import ohos.bluetooth.{ BLUETOOTH_LOG, checkRet, getErrorMsg, OPERATION_FAILED, CallbackController }
 import ohos.business_exception.{ BusinessException, AsyncCallback, ERR_PARAMETER_ERROR }
 import ohos.callback_invoke.{ CallbackObject, Callback1Argument }
-import ohos.ffi.{ Callback1Param, RemoteDataLite, RetDataI32, SUCCESS_CODE, cArr2cjArr, releaseFFIData }
+import ohos.ffi.{ Callback1Param, RemoteDataLite, RetDataI32, SUCCESS_CODE, cArr2cjArr, releaseFFIData, safeMalloc }
 import ohos.labels.APILevel
 
 import std.collection.HashMap
@@ -456,10 +456,12 @@ public class GattClientDevice <: RemoteDataLite {
         }
         let registerCall = Callback1Param<Int32, Unit>(wrapper)
         unsafe {
-            let inputCharacteristic: NativeBLECharacteristic = characteristic.toNative()
-            FfiBluetoothBleGattClientDeviceSetCharacteristicChangeNotificationV2(getID(), inputCharacteristic, enable, registerCall.getID(),
-                inout errorCode)
-            inputCharacteristic.free()
+            let inputCharacteristic: CPointer<NativeBLECharacteristic> = safeMalloc<NativeBLECharacteristic>(count: 1)
+            inputCharacteristic.write(characteristic.toNative())
+            FfiBluetoothBleGattClientDeviceSetCharacteristicChangeNotificationV2(getID(), inputCharacteristic, enable,
+                registerCall.getID(), inout errorCode)
+            inputCharacteristic.read().free()
+            LibC.free(inputCharacteristic)
         }
         checkRet(errorCode)
     }
@@ -496,10 +498,12 @@ public class GattClientDevice <: RemoteDataLite {
         }
         let registerCall = Callback1Param<Int32, Unit>(wrapper)
         unsafe {
-            let inputCharacteristic: NativeBLECharacteristic = characteristic.toNative()
-            FfiBluetoothBleGattClientDeviceSetCharacteristicChangeIndicationV2(getID(), inputCharacteristic, enable, registerCall.getID(),
-                inout errorCode)
-            inputCharacteristic.free()
+            let inputCharacteristic: CPointer<NativeBLECharacteristic> = safeMalloc<NativeBLECharacteristic>(count: 1)
+            inputCharacteristic.write(characteristic.toNative())
+            FfiBluetoothBleGattClientDeviceSetCharacteristicChangeIndicationV2(getID(), inputCharacteristic, enable,
+                registerCall.getID(), inout errorCode)
+            inputCharacteristic.read().free()
+            LibC.free(inputCharacteristic)
         }
         checkRet(errorCode)
     }

@@ -35,7 +35,7 @@ foreign {
     func FfiBluetoothBleStartAdvertising(setting: NativeAdvertiseSetting, advData: NativeAdvertiseData,
         advResponse: CPointer<NativeAdvertiseData>, errCode: CPointer<Int32>): Unit
 
-    func FfiBluetoothBleStopAdvertising(errCode: CPointer<Int32>): Int64
+    func FfiBluetoothBleStopAdvertising(errCode: CPointer<Int32>): Unit
 
     func FfiBluetoothBleStartAdvertisingWithId(advertisingParams: NativeAdvertisingParams, errCode: CPointer<Int32>): Int32
 
@@ -77,10 +77,10 @@ foreign {
         characteristic: NativeBLECharacteristic, enable: Bool, errCode: CPointer<Int32>): Unit
 
     func FfiBluetoothBleGattClientDeviceSetCharacteristicChangeNotificationV2(id: Int64,
-        characteristic: NativeBLECharacteristic, enable: Bool, callback: Int64, errCode: CPointer<Int32>): Unit
+        characteristic: CPointer<NativeBLECharacteristic>, enable: Bool, callback: Int64, errCode: CPointer<Int32>): Unit
 
     func FfiBluetoothBleGattClientDeviceSetCharacteristicChangeIndicationV2(id: Int64,
-        characteristic: NativeBLECharacteristic, enable: Bool, callback: Int64, errCode: CPointer<Int32>): Unit
+        characteristic: CPointer<NativeBLECharacteristic>, enable: Bool, callback: Int64, errCode: CPointer<Int32>): Unit
 
     func FfiBluetoothBleGattClientDeviceOn(id: Int64, callbackType: Int32, callbackId: Int64, errCode: CPointer<Int32>): Unit
 
