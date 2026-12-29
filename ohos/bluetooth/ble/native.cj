@@ -55,10 +55,10 @@ foreign {
     func FfiBluetoothBleGattClientDeviceGetServices(id: Int64, errCode: CPointer<Int32>): CArrGattService
 
     func FfiBluetoothBleGattClientDeviceReadCharacteristicValue(id: Int64, characteristic: NativeBLECharacteristic,
-        callback: Int64, errCode: CPointer<Int32>): NativeBLECharacteristic
+        callback: Int64, errCode: CPointer<Int32>): Unit
 
     func FfiBluetoothBleGattClientDeviceReadDescriptorValue(id: Int64, descriptor: NativeBLEDescriptor, callback: Int64,
-        errCode: CPointer<Int32>): NativeBLEDescriptor
+        errCode: CPointer<Int32>): Unit
 
     func FfiBluetoothBleGattClientDeviceWriteCharacteristicValue(id: Int64, characteristic: NativeBLECharacteristic,
         writeType: Int32, callback: Int64, errCode: CPointer<Int32>): Unit
@@ -66,7 +66,7 @@ foreign {
     func FfiBluetoothBleGattClientDeviceWriteDescriptorValue(id: Int64, descriptor: NativeBLEDescriptor,
         callback: Int64, errCode: CPointer<Int32>): Unit
 
-    func FfiBluetoothBleGattClientDeviceGetRssiValue(id: Int64, callback: Int64, errCode: CPointer<Int32>): Int32
+    func FfiBluetoothBleGattClientDeviceGetRssiValue(id: Int64, callback: Int64, errCode: CPointer<Int32>): Unit
 
     func FfiBluetoothBleGattClientDeviceSetBLEMtuSize(id: Int64, mtu: Int32, errCode: CPointer<Int32>): Unit
 
