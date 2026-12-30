@@ -196,12 +196,24 @@ public class ScanFilter {
             var cManufactureData = CArrUI8(CPointer<UInt8>(), 0)
             var cManufactureDataMask = CArrUI8(CPointer<UInt8>(), 0)
             try {
-                cDeviceId = LibC.mallocCString(deviceId)
-                cName = LibC.mallocCString(name)
-                cServiceUUID = LibC.mallocCString(serviceUUID)
-                cServiceUUIDMask = LibC.mallocCString(serviceUUIDMask)
-                cServiceSolicitationUUID = LibC.mallocCString(serviceSolicitationUUID)
-                cServiceSolicitationUUIDMask = LibC.mallocCString(serviceSolicitationUUIDMask)
+                if (deviceId != "") {
+                    cDeviceId = LibC.mallocCString(deviceId)
+                }
+                if (name != "") {
+                    cName = LibC.mallocCString(name)
+                }
+                if (serviceUUID != "") {
+                    cServiceUUID = LibC.mallocCString(serviceUUID)
+                }
+                if (serviceUUIDMask != "") {
+                    cServiceUUIDMask = LibC.mallocCString(serviceUUIDMask)
+                }
+                if (serviceSolicitationUUID != "") {
+                    cServiceSolicitationUUID = LibC.mallocCString(serviceSolicitationUUID)
+                }
+                if (serviceSolicitationUUIDMask != "") {
+                    cServiceSolicitationUUIDMask = LibC.mallocCString(serviceSolicitationUUIDMask)
+                }
                 cServiceData = CArrUI8(cjArr2CArr<UInt8, UInt8>(serviceData, {i => i}), serviceData.size)
                 cServiceDataMask = CArrUI8(cjArr2CArr<UInt8, UInt8>(serviceDataMask, {i => i}), serviceDataMask.size)
                 cManufactureData = CArrUI8(cjArr2CArr<UInt8, UInt8>(manufactureData, {i => i}), manufactureData.size)
@@ -848,9 +860,13 @@ public class AdvertisingParams {
      * @throws { BusinessException } 2900010 - Resources have reached the upper limit.
      */
     func toNative(): NativeAdvertisingParams {
-        var cAdvertisingData: NativeAdvertiseData = advertisingData.toNative()
-        var cAdvertisingResponse: NativeAdvertiseData = advertisingResponse.toNative()
         unsafe {
+            var cAdvertisingData: NativeAdvertiseData = NativeAdvertiseData(
+                CArrString(CPointer(), 0), CArrNativeManufactureData(CPointer(), 0),
+                CArrNativeServiceData(CPointer(), 0), false)
+            var cAdvertisingResponse: NativeAdvertiseData = NativeAdvertiseData(
+                CArrString(CPointer(), 0), CArrNativeManufactureData(CPointer(), 0),
+                CArrNativeServiceData(CPointer(), 0), false)
             try {
                 cAdvertisingData = advertisingData.toNative()
                 cAdvertisingResponse = advertisingResponse.toNative()
